@@ -2,9 +2,12 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Autoclik Chinese New Year 2026</title>
     
+    <link rel="preload" as="image" href="Pok.webp" fetchpriority="high">
     <link rel="preload" as="image" href="logo.png" fetchpriority="high">
     <link rel="preload" as="image" href="shake_item.png" fetchpriority="high">
     <link rel="preload" as="image" href="1.png" fetchpriority="high">
@@ -19,16 +22,17 @@
     
     <script>
         (function() {
-            var images = ['logo.png', 'shake_item.png', '1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', '8.png', '9.png'];
+            var images = ['Pok.webp', 'logo.png', 'shake_item.png', '1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', '8.png', '9.png'];
             images.forEach(function(src) {
                 new Image().src = src;
             });
         })();
     </script>
 
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
@@ -37,6 +41,25 @@
         body { font-family: 'Sarabun', sans-serif; overscroll-behavior: none; }
         .shake-animation { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite; }
         @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } }
+        
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        .text-outline-black {
+            text-shadow: 
+                2px 2px 0 #000,
+                -1px -1px 0 #000,  
+                1px -1px 0 #000,
+                -1px 1px 0 #000,
+                1px 1px 0 #000;
+        }
     </style>
 </head>
 <body class="bg-red-950">
@@ -49,6 +72,7 @@
         const GEMINI_API_KEY = ""; 
         
         const BRANCHES = [
+            "Online",
             "สาขาโลตัส อ่อนนุช 80",
             "สาขาบิ๊กซี กัลปพฤกษ์",
             "สาขาบิ๊กซี มหาชัย 2",
@@ -63,21 +87,64 @@
             "สาขาโชตนา หน้าสนามกอล์ฟลานนา",
             "สาขาเทพกระษัตรี",
             "สาขาโรงเรียนสตรีภูเก็ต",
-            "สาขาแยกสี่กอ กะทู้ ภูเก็ต",
-            "Online"
+            "สาขาแยกสี่กอ กะทู้ ภูเก็ต"
         ];
 
-        // ✅ อัปเดตคำทำนายตามภาพที่ส่งมา (1-9)
         const FORTUNES = [
-            { id: 1, title: 'มหาโชคลาภ', detail: 'เปรียบเสมือนตะวันขึ้นฟ้า ส่องสว่างไปทั่วทิศ กิจการที่ทำจะรุ่งเรือง ประสบความสำเร็จในสิ่งที่หวัง', image: '1.png' },
-            { id: 2, title: 'ความพยายามนำไปสู่ผลสำเร็จ', detail: 'ช่วงแรกอาจเหนื่อยยากเหมือนเข็นครกขึ้นภูเขา แต่หากอดทนจะพบกับความสุขสมหวังในภายหลัง', image: '2.png' },
-            { id: 3, title: 'ผู้อุปถัมภ์', detail: 'ตกยากจะมีคนช่วย มีผู้ใหญ่เอ็นดู คอยผลักดัน เดินทางไปทิศไหนก็มีแต่คนเมตตา', image: '3.png' },
-            { id: 4, title: 'ความรักผลิบาน', detail: 'คนโสดจะได้พบเนื้อคู่ที่รอคอย คนมีคู่ความสัมพันธ์จะแน่นแฟ้น ประดุจกิ่งทองใบหยก', image: '4.png' },
-            { id: 5, title: 'สุขภาพและการเริ่มต้น', detail: 'โรคภัยที่มีจะทุเลา ร่างกายแข็งแรง เหมาะแก่การเริ่มต้นสิ่งใหม่ ๆ หรือโยกย้ายที่อยู่', image: '5.png' },
-            { id: 6, title: 'การรอคอย', detail: 'อย่ารีบร้อน ช่วงนี้ควรอยู่นิ่งๆ รอจังหวะเวลาที่เหมาะสม แล้วลาภลอยจะมาหาเอง', image: '6.png' },
-            { id: 7, title: 'ชื่อเสียงและเกียรติยศ', detail: 'ชื่อเสียงจะขจรขจาย ผลงานเป็นที่ยอมรับ จะได้รับคำชมหรือรางวัลจากสิ่งที่ตั้งใจทำ', image: '7.png' },
-            { id: 8, title: 'ทรัพย์สินพูนทวี', detail: 'เงินทองไหลมาเทมาไม่ขาดสาย การลงทุนจะได้กำไรงาม มีเกณฑ์ได้ลาภลอยจากการเสี่ยงโชค', image: '8.png' },
-            { id: 9, title: 'ความสงบสุข', detail: 'ครอบครัวร่มเย็นเป็นสุข ปราศจากศัตรูหมู่มาร สิ่งที่ขุ่นข้องหมองใจจะคลี่คลายไปในทางที่ดี', image: '9.png' }
+            { 
+                id: 1, 
+                title: 'มหาโชคลาภ', 
+                detail: 'เปรียบเสมือนตะวันขึ้นฟ้า ส่องสว่างไปทั่วทิศ กิจการที่ทำจะรุ่งเรือง ประสบความสำเร็จในสิ่งที่หวัง', 
+                image: '1.png' 
+            },
+            { 
+                id: 2, 
+                title: 'ความพยายามนำไปสู่ผลสำเร็จ', 
+                detail: 'ช่วงแรกอาจเหนื่อยยากเหมือนเข็นครกขึ้นภูเขา แต่หากอดทนจะพบกับความสุขสมหวังในภายหลัง', 
+                image: '2.png' 
+            },
+            { 
+                id: 3, 
+                title: 'ผู้อุปถัมภ์', 
+                detail: 'ตกยากจะมีคนช่วย มีผู้ใหญ่เอ็นดู คอยผลักดัน เดินทางไปทิศไหนก็มีแต่คนเมตตา', 
+                image: '3.png' 
+            },
+            { 
+                id: 4, 
+                title: 'ความรักผลิบาน', 
+                detail: 'คนโสดจะได้พบเนื้อคู่ที่รอคอย คนมีคู่ความสัมพันธ์จะแน่นแฟ้น ประดุจกิ่งทองใบหยก', 
+                image: '4.png' 
+            },
+            { 
+                id: 5, 
+                title: 'สุขภาพและการเริ่มต้น', 
+                detail: 'โรคภัยที่มีจะทุเลา ร่างกายแข็งแรง เหมาะแก่การเริ่มต้นสิ่งใหม่ ๆ หรือโยกย้ายที่อยู่', 
+                image: '5.png' 
+            },
+            { 
+                id: 6, 
+                title: 'การรอคอย', 
+                detail: 'อย่ารีบร้อน ช่วงนี้ควรอยู่นิ่งๆ รอจังหวะเวลาที่เหมาะสม แล้วลาภลอยจะมาหาเอง', 
+                image: '6.png' 
+            },
+            { 
+                id: 7, 
+                title: 'ชื่อเสียงและเกียรติยศ', 
+                detail: 'ชื่อเสียงจะขจรขจาย ผลงานเป็นที่ยอมรับ จะได้รับคำชมหรือรางวัลจากสิ่งที่ตั้งใจทำ', 
+                image: '7.png' 
+            },
+            { 
+                id: 8, 
+                title: 'ทรัพย์สินพูนทวี', 
+                detail: 'เงินทองไหลมาเทมาไม่ขาดสาย การลงทุนจะได้กำไรงาม มีเกณฑ์ได้ลาภลอยจากการเสี่ยงโชค', 
+                image: '8.png' 
+            },
+            { 
+                id: 9, 
+                title: 'ความสงบสุข', 
+                detail: 'ครอบครัวร่มเย็นเป็นสุข ปราศจากศัตรูหมู่มาร สิ่งที่ขุ่นข้องหมองใจจะคลี่คลายไปในทางที่ดี', 
+                image: '9.png' 
+            }
         ];
 
         const Icons = {
@@ -177,7 +244,9 @@
                 }
             };
 
-            const handleBranchSelect = async (branch) => {
+            const handleBranchConfirm = async () => {
+                if (!selectedBranch) return;
+
                 if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
                     try {
                         const permissionState = await DeviceMotionEvent.requestPermission();
@@ -189,8 +258,7 @@
                         console.error("iOS permission error:", e);
                     }
                 }
-                setSelectedBranch(branch);
-                branchRef.current = branch;
+                branchRef.current = selectedBranch;
                 setStep('shake');
             };
 
@@ -267,8 +335,49 @@
                 }
             };
 
+            // ✅ RENDER SECTION
+            // Step 1: Branch Selection (Cover Image)
+            if (step === 'branch') {
+                return (
+                    <div 
+                        className="h-[100dvh] w-full bg-cover bg-top bg-no-repeat flex flex-col justify-end items-center relative overflow-hidden"
+                        style={{ backgroundImage: "url('Pok.webp')" }}
+                    >
+                        <div className="z-10 w-full max-w-lg p-6 pb-8 flex flex-col gap-4 animate-fade-in relative">
+                             <h2 className="text-xl text-center font-bold text-white text-outline-black whitespace-nowrap">
+                                ท่านรู้จักกิจกรรมนี้จากที่ใด
+                             </h2>
+
+                             <div className="relative w-full">
+                                <select
+                                    value={selectedBranch}
+                                    onChange={(e) => setSelectedBranch(e.target.value)}
+                                    className="w-full p-4 bg-white/90 border-2 border-yellow-500 rounded-2xl text-red-900 text-lg font-bold focus:outline-none focus:border-red-600 pl-4 pr-10 text-center truncate shadow-lg"
+                                >
+                                    <option value="" disabled>-- กรุณาเลือก --</option>
+                                    {BRANCHES.map(branch => (
+                                        <option key={branch} value={branch}>
+                                            {branch}
+                                        </option>
+                                    ))}
+                                </select>
+                             </div>
+
+                             <button
+                                onClick={handleBranchConfirm}
+                                disabled={!selectedBranch}
+                                className={`w-full py-4 bg-yellow-500 text-red-900 font-bold rounded-full text-xl shadow-xl border-2 border-yellow-300 transition transform ${!selectedBranch ? 'opacity-70 cursor-not-allowed grayscale' : 'hover:scale-105 active:scale-95'}`}
+                            >
+                                ยืนยัน
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Step 2: Shake & Result
             return (
-                <div className="h-[100dvh] w-full flex flex-col items-center justify-center p-2 sm:p-4 text-white relative overflow-hidden">
+                <div className="h-[100dvh] w-full flex flex-col items-center justify-center p-2 sm:p-4 text-white relative overflow-hidden bg-red-950">
                     
                     <div className="absolute inset-0 opacity-10 pointer-events-none flex justify-center items-center">
                         <span className="text-[15vh] font-bold text-yellow-500 rotate-90 md:rotate-0 whitespace-nowrap">AUTOCLIK</span>
@@ -276,33 +385,15 @@
 
                     <div className="z-10 w-full max-w-lg bg-red-900/80 backdrop-blur-md p-4 pt-6 pb-2 rounded-3xl border border-yellow-500 shadow-2xl flex flex-col justify-between h-full max-h-[98dvh]">
                         
-                        {step !== 'result' && (
+                        {/* ✅ แสดงโลโก้ เฉพาะหน้า Shake เท่านั้น */}
+                        {step === 'shake' && (
                             <div className="text-center mb-2 animate-fade-in flex-shrink-0">
                                 <img src="logo.png" alt="Autoclik" className="h-16 mx-auto mb-2 drop-shadow-lg" />
                                 <p className="text-red-200 text-lg leading-tight">Siamsee Dragon 2026</p>
                             </div>
                         )}
 
-                        {step === 'branch' && (
-                            <div className="animate-fade-in w-full flex-grow flex flex-col justify-center">
-                                <h2 className="text-xl text-center mb-5 font-bold">เลือกสาขาที่ท่านใช้บริการ</h2>
-                                <div className="space-y-3 overflow-y-auto max-h-[60vh] pr-2">
-                                    {BRANCHES.map(branch => {
-                                        const textSizeClass = branch.length > 25 ? 'text-xs' : (branch.length > 18 ? 'text-sm' : 'text-lg');
-                                        return (
-                                            <button 
-                                                key={branch}
-                                                onClick={() => handleBranchSelect(branch)}
-                                                className={`w-full py-3 px-2 bg-white/10 hover:bg-yellow-500 hover:text-red-900 border border-yellow-500/30 rounded-2xl transition duration-300 font-bold active:scale-95 touch-manipulation leading-tight whitespace-nowrap ${textSizeClass}`}
-                                            >
-                                                {branch}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        )}
-
+                        {/* Step: Shake Content */}
                         {step === 'shake' && (
                             <div className="text-center flex-grow flex flex-col items-center justify-between py-2 overflow-hidden">
                                 <div className="flex-1 w-full flex items-center justify-center overflow-hidden relative my-2">
@@ -327,6 +418,7 @@
                             </div>
                         )}
 
+                        {/* Step: Result Content (โลโก้หายไป ภาพเต็มจอ) */}
                         {step === 'result' && selectedFortune && (
                             <div className="text-center animate-fade-in w-full flex flex-col items-center justify-between h-full pb-1 overflow-hidden">
                                 
@@ -335,7 +427,7 @@
                                         src={selectedFortune.image} 
                                         alt={selectedFortune.title} 
                                         loading="eager"
-                                        decoding="sync"
+                                        decoding="async"
                                         fetchpriority="high"
                                         className="h-full w-auto max-w-full object-contain rounded-2xl shadow-2xl border-2 border-yellow-500 relative z-20"
                                     />
@@ -379,7 +471,7 @@
                     </div>
                     
                     <div className="mt-1 text-[10px] text-red-400/60 text-center absolute bottom-0.5 pointer-events-none w-full">
-                        © 2026 Autoclik 
+                        © 2026 Autoclik by ACG.
                     </div>
                 </div>
             );
